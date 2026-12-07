@@ -1,1 +1,0 @@
-# College-Admission-Predictor

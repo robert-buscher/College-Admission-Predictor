@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>College Admission Prediction</title>
+    <link rel="stylesheet" href="/templates/styles.css"></head>
+<body>
+<main>
+    <h1>College Admission Prediction</h1>
+    <p>Enter the applicant information below.</p>
+    <p class="note">Classroom demonstration. This is not an actual admission decision.</p>
+
+    {% if error %}
+    <p class="error" role="alert">{{ error }}</p>
+    {% endif %}
+
+    <form action="{{ url_for('home') }}" method="post">
+        <fieldset>
+            <legend>Personal information</legend>
+            <div class="fields">
+                <div>
+                    <label for="age">Age</label>
+                    <input id="age" name="age" type="number" min="0" max="120" step="1"
+                           value="{{ values.get('age', '') }}" required>
+                </div>
+                <div>
+                    <label for="family_income">Family income ($ per year)</label>
+                    <input id="family_income" name="family_income" type="number" min="0" max="1000000" step="any"
+                           value="{{ values.get('family_income', '') }}" required>
+                </div>
+                <div>
+                    <label for="gender">Gender</label>
+                    <select id="gender" name="gender" required>
+                        <option value="">Choose gender</option>
+                        <option value="Female">Female</option>
+                        <option value="Male">Male</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="state">State</label>
+                    <select id="state" name="state" required>
+                        <option value="">Choose state</option>
+                        <option value="California">California</option>
+                        <option value="Florida">Florida</option>
+                        <option value="Georgia">Georgia</option>
+                        <option value="Illinois">Illinois</option>
+                        <option value="New York">New York</option>
+                        <option value="North Carolina">North Carolina</option>
+                        <option value="Ohio">Ohio</option>
+                        <option value="Texas">Texas</option>
+                        <option value="Virginia">Virginia</option>
+                        <option value="Washington">Washington</option>
+                    </select>
+                </div>
+            </div>
+        </fieldset>
+
+        <fieldset>
+            <legend>Academic information</legend>
+            <div class="fields">
+                <div>
+                    <label for="high_school_gpa">High school GPA (0–4)</label>
+                    <input id="high_school_gpa" name="high_school_gpa" type="number" min="0" max="4" step="any"
+                           value="{{ values.get('high_school_gpa', '') }}" required>
+                </div>
+                <div>
+                    <label for="sat_score">SAT score</label>
+                    <input id="sat_score" name="sat_score" type="number" min="400" max="1600" step="1"
+                           value="{{ values.get('sat_score', '') }}" required>
+                </div>
+                <div>
+                    <label for="act_score">ACT score</label>
+                    <input id="act_score" name="act_score" type="number" min="1" max="36" step="1"
+                           value="{{ values.get('act_score', '') }}" required>
+                </div>
+                <div>
+                    <label for="attendance_rate">Attendance rate (%)</label>
+                    <input id="attendance_rate" name="attendance_rate" type="number" min="0" max="100" step="any"
+                           value="{{ values.get('attendance_rate', '') }}" required>
+                </div>
+                <div>
+                    <label for="ap_courses">AP courses</label>
+                    <input id="ap_courses" name="ap_courses" type="number" min="0" max="20" step="1"
+                           value="{{ values.get('ap_courses', '') }}" required>
+                </div>
+            </div>
+        </fieldset>
+
+        <fieldset>
+            <legend>Activities</legend>
+            <div class="fields">
+                <div>
+                    <label for="extracurricular_count">Extracurricular activities</label>
+                    <input id="extracurricular_count" name="extracurricular_count" type="number" min="0" max="50" step="1"
+                           value="{{ values.get('extracurricular_count', '') }}" required>
+                </div>
+                <div>
+                    <label for="leadership_positions">Leadership positions</label>
+                    <input id="leadership_positions" name="leadership_positions" type="number" min="0" max="10" step="1"
+                           value="{{ values.get('leadership_positions', '') }}" required>
+                </div>
+                <div>
+                    <label for="volunteer_hours">Volunteer hours</label>
+                    <input id="volunteer_hours" name="volunteer_hours" type="number" min="0" max="1000" step="1"
+                           value="{{ values.get('volunteer_hours', '') }}" required>
+                </div>
+                <div>
+                    <label for="coding_projects">Coding projects</label>
+                    <input id="coding_projects" name="coding_projects" type="number" min="0" max="1000" step="1"
+                           value="{{ values.get('coding_projects', '') }}" required>
+                </div>
+                <div>
+                    <label for="social_media_hours">Social media hours per day</label>
+                    <input id="social_media_hours" name="social_media_hours" type="number" min="0" max="24" step="any"
+                           value="{{ values.get('social_media_hours', '') }}" required>
+                </div>
+                <div>
+                    <label for="online_certifications">Online certifications</label>
+                    <input id="online_certifications" name="online_certifications" type="number" min="0" max="100" step="1"
+                           value="{{ values.get('online_certifications', '') }}" required>
+                </div>
+            </div>
+        </fieldset>
+
+        <fieldset>
+            <legend>Application scores</legend>
+            <div class="fields">
+                <div>
+                    <label for="essay_score">Essay score (0–100)</label>
+                    <input id="essay_score" name="essay_score" type="number" min="0" max="100" step="any"
+                           value="{{ values.get('essay_score', '') }}" required>
+                </div>
+                <div>
+                    <label for="recommendation_score">Recommendation score (0–100)</label>
+                    <input id="recommendation_score" name="recommendation_score" type="number" min="0" max="100" step="any"
+                           value="{{ values.get('recommendation_score', '') }}" required>
+                </div>
+                <div>
+                    <label for="interview_score">Interview score (0–100)</label>
+                    <input id="interview_score" name="interview_score" type="number" min="0" max="100" step="any"
+                           value="{{ values.get('interview_score', '') }}" required>
+                </div>
+            </div>
+        </fieldset>
+
+        <button type="submit">Get prediction</button>
+    </form>
+</main>
+</body>
+</html>

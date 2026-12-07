@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Prediction Result</title>
+    <link rel="stylesheet" href="/templates/styles.css"></head>
+<body>
+<main>
+    <h1>Prediction Result</h1>
+    <h1>Prediction: {{ result.prediction }}</h1>
+    <p>Admission probability: {{ result.probability_admitted * 100 }}%</p>
+    <p class="note">This classroom model does not guarantee an admission outcome.</p>
+    <a class="button" href="{{ url_for('home') }}">Enter another applicant</a>
+</main>
+</body>
+</html>
