@@ -14,10 +14,14 @@ from sklearn.preprocessing import OneHotEncoder, StandardScaler
 from sklearn.base import clone
 from sklearn.tree import DecisionTreeClassifier
 from sklearn.neighbors import KNeighborsClassifier
+from sklearn.ensemble import RandomForestClassifier
+from sklearn.ensemble import HistGradientBoostingClassifier
 
 from sklearn.metrics import ConfusionMatrixDisplay, classification_report
 from sklearn.model_selection import cross_val_score
 import matplotlib.pyplot as plt
+
+
 
 print("scikit-learn", sklearn.__version__)
 
@@ -40,7 +44,9 @@ print(X.dtypes)
 
 # CHECK FOR MISSING SUMS
 
-print(X.isna().sum())
+print("Missing values:", X.isna().sum())
+print("Duplicate rows:", df.duplicated().sum())
+print("Duplicate rows (not counting student IDs):", df.drop(columns="student_id").duplicated().sum())
 
 # ENCODING
 
@@ -177,10 +183,60 @@ for k in [3, 5, 11, 15, 25, 51]: # picks the best number of neighbors
     k_model.fit(X_train, y_train)
     print(f"k={k:3}  train={k_model.score(X_train, y_train):.3f}  test={k_model.score(X_test, y_test):.3f}")
 
+# Random Forest
+RF_model = Pipeline([
+    ("preprocess", clone(preprocess)), # same encoding as logistic
+    ("Random Forest", RandomForestClassifier(n_estimators=200, max_depth=8, min_samples_leaf=5, class_weight="balanced"
+                                             , random_state=0, n_jobs=-1))
+    ])
+
+# Fit score and time Random Forest
+
+start = time.time()
+RF_model.fit(X_train, y_train)
+RF_time = time.time() - start # Random Forest time
+
+print("Random Forest:")
+print(f"Training Time: {RF_time:.2f}s")
+print("Training Accuracy:", round(RF_model.score(X_train, y_train), 3))
+print("Test Accuracy:", round(RF_model.score(X_test, y_test), 3))
+
+for depth in [3, 5, 8, 12, None]: # picks the best tree depth
+    t = Pipeline([
+    ("preprocess", clone(preprocess)), # same encoding as logistic
+    ("Random Forest", RandomForestClassifier(n_estimators=200, max_depth=depth, min_samples_leaf=5, class_weight="balanced"
+                                             , random_state=0, n_jobs=-1))
+    ])
+    t.fit(X_train, y_train)
+    print(f"max_depth={str(depth):4}  train={t.score(X_train, y_train):.3f}  test={t.score(X_test, y_test):.3f}")
+
+# Gradient Boosting
+
+GB_model = Pipeline([
+    ("preprocess", clone(preprocess)), # same encoding as logistic
+    ("Gradient Boosting", HistGradientBoostingClassifier(max_iter=200, learning_rate=0.1, 
+                                                         class_weight="balanced", random_state=0))
+    ])
+
+# Fit score and time Gradient Boosting
+
+start = time.time()
+GB_model.fit(X_train, y_train)
+GB_time = time.time() - start # Gradient Boostin time
+
+print("Gradient Boosting:")
+print(f"Training Time: {GB_time:.2f}s")
+print("Training Accuracy:", round(GB_model.score(X_train, y_train), 3))
+print("Test Accuracy:", round(GB_model.score(X_test, y_test), 3))
+
+
 # Comparision Table
 for name, model, t in [("Logistic Regression", log_model, log_time),
                        ("Decision Tree", tree_model, tree_time),
-                       ("kNN", kNN_model, kNN_time),]:
+                       ("kNN", kNN_model, kNN_time),
+                       ("Random Forest", RF_model, RF_time),
+                       ("Gradient Boosting", GB_model, GB_time),
+                       ]:
     print(f"{name} (Training Time {t:.2f}s)")
     print(classification_report(y_test, model.predict(X_test), target_names=["Rejected", "Admitted"]))
 
@@ -190,6 +246,9 @@ for name, model, t in [("Logistic Regression", log_model, log_time),
 print("Logistic Regression:   ", cross_val_score(clone(log_model), X_train, y_train, cv=5, scoring="f1_macro").mean().round(3))
 print("Decision Tree:", cross_val_score(clone(tree_model),   X_train, y_train, cv=5, scoring="f1_macro").mean().round(3))
 print("kNN:   ", cross_val_score(clone(kNN_model), X_train, y_train, cv=5, scoring="f1_macro").mean().round(3))
+print("Random Forest:   ", cross_val_score(clone(RF_model), X_train, y_train, cv=5, scoring="f1_macro").mean().round(3))
+print("Gradient Boosting:   ", cross_val_score(clone(GB_model), X_train, y_train, cv=5, scoring="f1_macro").mean().round(3))
+
 
 # Confusion Matrix
 
@@ -209,7 +268,6 @@ coef = pd.DataFrame({
 }).sort_values('Coefficient')
 print(f"Intercept: {logreg.intercept_[0]:.3f}")
 print(coef)
-
 # Error Analysis
 pred  = log_model.predict(X_test)
 proba = log_model.predict_proba(X_test)[:, 1]
@@ -234,6 +292,8 @@ onehot = fitted.named_transformers_["cat"].named_steps["onehot"]
 print("Gender categories:", onehot.categories_[0].tolist())
 print("State categories:", onehot.categories_[1].tolist())
 print("Columns the model sees:", fitted.get_feature_names_out().tolist())
+
+
 
 sample = pd.DataFrame(
     [[18, 85000, 3.9, 1450, 32, 96.0, 6, 5, 2, 120, 3, 2.0, 2, 88.0, 90.0, 85.0, "Female", "New York"],   # strong
