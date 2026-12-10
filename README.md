@@ -1,6 +1,6 @@
 # College Admissions Predictions
 #### Created by Robert Buscher and Justin Weeda
-#### This project uses machine learning algorithms to predict admission to college based on the information found in the genz_college_admission_prediction.csv file. The Flask web application allows a user to input their personal stats and find a prediction and model-based admission probability.
+#### This project uses machine learning algorithms to predict college admission based on the information found in the genz_college_admission_prediction.csv file. The Flask web application allows a user to input their personal stats and find a prediction and model-based admission probability.
 
 ## Project Files
 - modelBuilder.py -- Prepares the data, compares five models, evaluates the efficiency of the models, and saves the logistic regression model.
@@ -27,4 +27,4 @@ To open the Flask application, run the app.py file. Open the address provided (h
 1. Enter the information requested.
 2. Click "Get Prediction".
 3. Read the predicted label and admission probability.
-Keep in mind, the terminal must remain running while the Flask application is working or else the website will crash. Press "Control + C" in the terminal when finished with the application. 
+#### Keep in mind: the terminal must stay running while the Flask application runs, or the website will crash. Press "Control + C" in the terminal when finished with the application. 
