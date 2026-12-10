@@ -1,4 +1,5 @@
 # College Admissions Predictions
+Created by Robert Buscher and Justin Weeda
 This project uses machine learning algorithms to predict admission to college based on the information found in the genz_college_admission_prediction.csv file. The Flask web application allows a user to input their personal stats and find a prediction and model-based admission probability.
 
 ## Project Files
